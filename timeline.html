@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鑫之路书 · 行动动线速查</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a1a;
+  --bg: #f6f1eb;
+  --cream: #faf7f2;
+  --gold: #b8860b;
+  --teal: #2e6b62;
+  --stone: #6b6b6b;
+  --mist: #a0a0a0;
+  --divider: #d4c5b0;
+  --red: #c0392b;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Noto Sans SC', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 4rem;
+}
+
+/* Header */
+.header {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 2rem 1.5rem 1.8rem;
+  text-align: center;
+}
+.header h1 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.3rem;
+}
+.header .sub {
+  font-size: 0.75rem;
+  opacity: 0.45;
+  letter-spacing: 3px;
+}
+.header .route {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+.header .route .arrow { color: var(--gold); }
+
+/* Day nav */
+.day-nav {
+  display: flex;
+  gap: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--cream);
+  border-bottom: 1px solid var(--divider);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.day-nav::-webkit-scrollbar { display: none; }
+.day-nav a {
+  flex: 1;
+  min-width: 60px;
+  text-align: center;
+  padding: 0.7rem 0.3rem;
+  text-decoration: none;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--stone);
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.day-nav a:hover, .day-nav a.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+.day-nav a .dn { font-weight: 700; display: block; font-size: 0.85rem; color: var(--ink); }
+
+/* Day section */
+.day {
+  padding: 1.5rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.day + .day { border-top: 1px solid var(--divider); }
+
+.day-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+.day-badge {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.day-badge.teal { background: var(--teal); }
+.day-info h2 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.day-info .meta {
+  font-size: 0.72rem;
+  color: var(--stone);
+  margin-top: 0.15rem;
+}
+
+/* Timeline table */
+.tl-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0 1rem;
+  font-size: 0.82rem;
+}
+.tl-table th {
+  text-align: left;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--mist);
+  padding: 0.5rem 0.6rem;
+  border-bottom: 2px solid var(--divider);
+}
+.tl-table td {
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  vertical-align: top;
+}
+.tl-table tr:last-child td { border-bottom: 1px solid var(--divider); }
+
+.tl-table .t-time {
+  font-weight: 600;
+  color: var(--gold);
+  white-space: nowrap;
+  width: 52px;
+  font-size: 0.78rem;
+}
+.tl-table tr.transport .t-time { color: var(--teal); }
+
+.tl-table .t-action {
+  font-weight: 500;
+}
+.tl-table .t-action .spot {
+  color: var(--gold);
+  font-weight: 600;
+}
+.tl-table .t-action .hl {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 600;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  margin-left: 0.3rem;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+}
+.hl-5a { background: #fef3c7; color: #92400e; }
+.hl-free { background: #d1fae5; color: #065f46; }
+.hl-star { background: #fee2e2; color: #991b1b; }
+.hl-train { background: #dbeafe; color: #1e40af; }
+.hl-plane { background: #ede9fe; color: #5b21b6; }
+
+.tl-table .t-note {
+  font-size: 0.72rem;
+  color: var(--mist);
+}
+.tl-table .t-cost {
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--stone);
+  font-size: 0.78rem;
+  width: 60px;
+}
+
+/* Separator row */
+.tl-table .sep td {
+  padding: 0.3rem 0.6rem;
+  border-bottom: none;
+  color: var(--mist);
+  font-size: 0.7rem;
+  font-style: italic;
+}
+.tl-table .sep td::before { content: '↓ '; opacity: 0.4; }
+
+/* Summary bar */
+.summary {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.8rem;
+}
+.sum-tag {
+  font-size: 0.68rem;
+  padding: 0.3rem 0.7rem;
+  background: var(--cream);
+  border: 1px solid var(--divider);
+  border-radius: 6px;
+  color: var(--stone);
+}
+.sum-tag b { color: var(--ink); }
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  font-size: 0.7rem;
+  color: var(--mist);
+  letter-spacing: 2px;
+}
+
+/* Key numbers */
+.key-numbers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+  max-width: 720px;
+  margin: 1.5rem auto;
+  padding: 0 1.5rem;
+}
+.kn {
+  text-align: center;
+  background: var(--cream);
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+  padding: 1rem 0.5rem;
+}
+.kn .num {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+.kn .label {
+  font-size: 0.65rem;
+  color: var(--stone);
+  margin-top: 0.2rem;
+}
+
+@media (max-width: 480px) {
+  .key-numbers { grid-template-columns: repeat(2, 1fr); }
+  .tl-table { font-size: 0.78rem; }
+  .tl-table .t-cost { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>鑫之路书 · 行动动线</h1>
+  <div class="sub">鄂西秘境 · 2026.5.1 — 5.6</div>
+  <div class="route">
+    北京 <span class="arrow">✈</span> 宜昌 <span class="arrow">→</span> G348 <span class="arrow">→</span> 三峡人家 <span class="arrow">🚄</span> 恩施 <span class="arrow">→</span> 大峡谷 <span class="arrow">→</span> 腾龙洞 <span class="arrow">✈</span> 北京
+  </div>
+</div>
+
+<div class="key-numbers">
+  <div class="kn"><div class="num">6</div><div class="label">天</div></div>
+  <div class="kn"><div class="num">5</div><div class="label">核心景点</div></div>
+  <div class="kn"><div class="num">2</div><div class="label">座城市</div></div>
+  <div class="kn"><div class="num">~¥4k</div><div class="label">人均预算</div></div>
+</div>
+
+<nav class="day-nav">
+  <a href="#d1"><span class="dn">D1</span>抵达</a>
+  <a href="#d2"><span class="dn">D2</span>G348</a>
+  <a href="#d3"><span class="dn">D3</span>人家</a>
+  <a href="#d4"><span class="dn">D4</span>峡谷</a>
+  <a href="#d5"><span class="dn">D5</span>龙洞</a>
+  <a href="#d6"><span class="dn">D6</span>返程</a>
+</nav>
+
+<!-- ========== D1 ========== -->
+<section class="day" id="d1">
+  <div class="day-head">
+    <div class="day-badge">1</div>
+    <div class="day-info">
+      <h2>启程 · 初见峡江城</h2>
+      <div class="meta">5月1日 周五 · 宜昌 · 住宜昌市区</div>
+    </div>
+  </div>
+  <table class="tl-table">
+    <thead><tr><th>时间</th><th>行动</th><th>费用</th></tr></thead>
+    <tbody>
+      <tr class="transport"><td class="t-time">12:25</td><td class="t-action">北京大兴 → 宜昌三峡机场 <span class="hl hl-plane">✈ 飞行2h15m</span></td><td class="t-cost">¥800+</td></tr>
+      <tr><td class="t-time">14:40</td><td class="t-action">抵达宜昌，打车至市区</td><td class="t-cost">¥60</td></tr>
+      <tr><td class="t-time">15:30</td><td class="t-action">入住酒店（西陵区CBD / 解放路步行街）</td><td class="t-cost">¥300</td></tr>
+      <tr><td class="t-time">17:00</td><td class="t-action">滨江公园漫步，长江夜景</td><td class="t-cost">—</td></tr>
+      <tr><td class="t-time">19:00</td><td class="t-action">觅食 · 凉虾 / 萝卜饺子 / 肥鱼火锅</td><td class="t-cost">¥80</td></tr>
+    </tbody>
+  </table>
+  <div class="summary">
+    <div class="sum-tag">🛏 住宿 <b>宜昌市区 · 连住2晚</b></div>
+    <div class="sum-tag">💡 <b>提前半月订酒店</b>，五一紧张</div>
+  </div>
+</section>
+
+<!-- ========== D2 ========== -->
+<section class="day" id="d2">
+  <div class="day-head">
+    <div class="day-badge">2</div>
+    <div class="day-info">
+      <h2>G348 · 六亿年地球日记</h2>
+      <div class="meta">5月2日 周六 · 宜昌 · 住宜昌市区</div>
+    </div>
+  </div>
+  <table class="tl-table">
+    <thead><tr><th>时间</th><th>行动</th><th>费用</th></tr></thead>
+    <tbody>
+      <tr><td class="t-time">08:00</td><td class="t-action">酒店出发，包车/租车前往G348起点</td><td class="t-cost">¥500</td></tr>
+      <tr><td class="t-time">08:30</td><td class="t-action"><span class="spot">三游洞</span> 路过打卡 <span class="hl hl-free">免费</span></td><td class="t-cost">—</td></tr>
+      <tr class="sep"><td colspan="3">驾车10min</td></tr>
+      <tr><td class="t-time">09:00</td><td class="t-action"><span class="spot">听风谷观景台</span> · 270°俯瞰长江 <span class="hl hl-free">免费</span></td><td class="t-cost">—</td></tr>
+      <tr class="sep"><td colspan="3">驾车8min</td></tr>
+      <tr><td class="t-time">09:40</td><td class="t-action"><span class="spot">明月台</span> ⭐ 全线最佳机位 <span class="hl hl-star">必打卡</span></td><td class="t-cost">—</td></tr>
+      <tr class="sep"><td colspan="3">驾车5min</td></tr>
+      <tr><td class="t-time">10:20</td><td class="t-action"><span class="spot">0.618地质长廊</span> · 6亿年地质年表</td><td class="t-cost">—</td></tr>
+      <tr class="sep"><td colspan="3">驾车15min</td></tr>
+      <tr><td class="t-time">11:00</td><td class="t-action"><span class="spot">莲沱畔</span> · 江边拍照</td><td class="t-cost">—</td></tr>
+      <tr class="sep"><td colspan="3">驾车10min</td></tr>
+      <tr><td class="t-time">11:30</td><td class="t-action"><span class="spot">鹰嘴岩</span> ⭐ G348标志景观 <span class="hl hl-star">必打卡</span></td><td class="t-cost">—</td></tr>
+      <tr class="sep"><td colspan="3">驾车20min · 终点</td></tr>
+      <tr><td class="t-time">12:00</td><td class="t-action"><span class="spot">新滩渡口</span> · 农家乐午餐</td><td class="t-cost">¥70</td></tr>
+      <tr><td class="t-time">15:00</td><td class="t-action">返回宜昌市区，自由活动</td><td class="t-cost">—</td></tr>
+    </tbody>
+  </table>
+  <div class="summary">
+    <div class="sum-tag">🎫 <b>全程免费</b>，国道开放</div>
+    <div class="sum-tag">📸 最佳光线 <b>9:00-11:00</b></div>
+    <div class="sum-tag">⚠️ <b>08:00前出发</b>抢停车位</div>
+  </div>
+</section>
+
+<!-- ========== D3 ========== -->
+<section class="day" id="d3">
+  <div class="day-head">
+    <div class="day-badge">3</div>
+    <div class="day-info">
+      <h2>三峡人家 → 转战恩施</h2>
+      <div class="meta">5月3日 周日 · 宜昌→恩施 · 住恩施市区</div>
+    </div>
+  </div>
+  <table class="tl-table">
+    <thead><tr><th>时间</th><th>行动</th><th>费用</th></tr></thead>
+    <tbody>
+      <tr><td class="t-time">07:00</td><td class="t-action">退房寄存行李，出发前往三峡人家</td><td class="t-cost">¥80</td></tr>
+      <tr><td class="t-time">08:00</td><td class="t-action">入园 · 北岸渡船过江 <span class="hl hl-5a">5A景区</span></td><td class="t-cost">¥150</td></tr>
+      <tr><td class="t-time">08:30</td><td class="t-action"><span class="spot">龙进溪</span> ⭐ 吊脚楼·渔船·溪水 <span class="hl hl-star">核心</span></td><td class="t-cost">—</td></tr>
+      <tr><td class="t-time">10:00</td><td class="t-action"><span class="spot">灯影峡</span> · 石令牌"中华第一神牌"</td><td class="t-cost">—</td></tr>
+      <tr><td class="t-time">11:00</td><td class="t-action"><span class="spot">巴王寨</span> · 土家哭嫁表演</td><td class="t-cost">—</td></tr>
+      <tr><td class="t-time">12:30</td><td class="t-action">渡船返回 → 打车回市区取行李</td><td class="t-cost">¥80</td></tr>
+      <tr><td class="t-time">14:00</td><td class="t-action">前往宜昌东站，简餐</td><td class="t-cost">¥30</td></tr>
+      <tr class="transport"><td class="t-time">18:05</td><td class="t-action">宜昌东 → 恩施 <span class="hl hl-train">🚄 高铁1h35m</span></td><td class="t-cost">¥100</td></tr>
+      <tr><td class="t-time">19:40</td><td class="t-action">抵达恩施，打车至女儿城入住</td><td class="t-cost">¥30</td></tr>
+      <tr><td class="t-time">20:00</td><td class="t-action"><span class="spot">女儿城</span> 夜市 · 免费表演 · 觅食</td><td class="t-cost">¥60</td></tr>
+    </tbody>
+  </table>
+  <div class="summary">
+    <div class="sum-tag">🛏 住宿 <b>恩施女儿城周边 · 连住3晚</b></div>
+    <div class="sum-tag">💡 女儿城 <b>17:00后</b> 才热闹</div>
+    <div class="sum-tag">⚠️ <b>提前买高铁票</b></div>
+  </div>
+</section>
+
+<!-- ========== D4 ========== -->
+<section class="day" id="d4">
+  <div class="day-head">
+    <div class="day-badge">4</div>
+    <div class="day-info">
+      <h2>恩施大峡谷 · 东方科罗拉多</h2>
+      <div class="meta">5月4日 周一 · 恩施 · 住恩施市区</div>
+    </div>
+  </div>
+  <table class="tl-table">
+    <thead><tr><th>时间</th><th>行动</th><th>费用</th></tr></thead>
+    <tbody>
+      <tr><td class="t-time">07:00</td><td class="t-action">酒店出发，包车/直通车前往大峡谷</td><td class="t-cost">¥200</td></tr>
+      <tr><td class="t-time">08:30</td><td class="t-action"><span class="spot">云龙地缝</span> ⭐ 栈道沿缝底行进 <span class="hl hl-5a">5A景区</span></td><td class="t-cost">¥305</td></tr>
+      <tr class="sep"><td colspan="3">景交车转七星寨 · 30min</td></tr>
+      <tr><td class="t-time">10:30</td><td class="t-action">上行索道 → 山顶</td><td class="t-cost">含套票</td></tr>
+      <tr><td class="t-time">11:00</td><td class="t-action"><span class="spot">绝壁栈道</span> ⭐ 300米悬崖步道 <span class="hl hl-star">震撼</span></td><td class="t-cost">—</td></tr>
+      <tr><td class="t-time">12:00</td><td class="t-action"><span class="spot">一炷香</span> ⭐⭐ 150米孤立岩柱 <span class="hl hl-star">镇谷之宝</span></td><td class="t-cost">—</td></tr>
+      <tr><td class="t-time">13:30</td><td class="t-action"><span class="spot">大楼门峰丛</span> · 石林群落</td><td class="t-cost">—</td></tr>
+      <tr><td class="t-time">14:00</td><td class="t-action">徒步下山（或下行索道¥100）</td><td class="t-cost">—</td></tr>
+      <tr><td class="t-time">15:30</td><td class="t-action">景交车返回，乘车回市区</td><td class="t-cost">—</td></tr>
+      <tr><td class="t-time">17:00</td><td class="t-action">回酒店休息，晚餐</td><td class="t-cost">¥80</td></tr>
+      <tr><td class="t-time">19:00</td><td class="t-action">（可选）<span class="spot">土司城</span> / 女儿城散步</td><td class="t-cost">¥45</td></tr>
+    </tbody>
+  </table>
+  <div class="summary">
+    <div class="sum-tag">🎫 套票 <b>¥305</b> (门票+景交+索道)</div>
+    <div class="sum-tag">👟 体力 <b>★★★★☆</b> 穿运动鞋</div>
+    <div class="sum-tag">🎒 <b>自带干粮和水</b></div>
+  </div>
+</section>
+
+<!-- ========== D5 ========== -->
+<section class="day" id="d5">
+  <div class="day-head">
+    <div class="day-badge teal">5</div>
+    <div class="day-info">
+      <h2>腾龙洞 · 深入地下王国</h2>
+      <div class="meta">5月5日 周二 · 恩施→利川→恩施 · 住恩施市区</div>
+    </div>
+  </div>
+  <table class="tl-table">
+    <thead><tr><th>时间</th><th>行动</th><th>费用</th></tr></thead>
+    <tbody>
+      <tr><td class="t-time">07:30</td><td class="t-action">酒店出发，包车前往利川腾龙洞</td><td class="t-cost">¥250</td></tr>
+      <tr><td class="t-time">09:30</td><td class="t-action"><span class="spot">腾龙洞洞口</span> · 74米高穹顶</td><td class="t-cost">¥170</td></tr>
+      <tr><td class="t-time">10:00</td><td class="t-action"><span class="spot">腾龙大厅</span> ⭐ 世界最大洞穴大厅 <span class="hl hl-star">震撼</span></td><td class="t-cost">—</td></tr>
+      <tr><td class="t-time">11:00</td><td class="t-action"><span class="spot">激流勇进</span> ⭐ 暗河漂流 <span class="hl hl-star">刺激</span></td><td class="t-cost">—</td></tr>
+      <tr><td class="t-time">12:00</td><td class="t-action"><span class="spot">《夷水丽川》</span> ⭐ 洞内实景演出 · 1h</td><td class="t-cost">—</td></tr>
+      <tr><td class="t-time">13:00</td><td class="t-action">出洞 · 午餐</td><td class="t-cost">¥50</td></tr>
+      <tr><td class="t-time">15:00</td><td class="t-action">返回恩施市区</td><td class="t-cost">¥250</td></tr>
+      <tr><td class="t-time">17:00</td><td class="t-action">休息，整理行李，晚餐</td><td class="t-cost">¥80</td></tr>
+    </tbody>
+  </table>
+  <div class="summary">
+    <div class="sum-tag">🌡️ 洞内 <b>15-18℃</b> 务必带外套</div>
+    <div class="sum-tag">👕 激流勇进 <b>会弄湿衣服</b></div>
+    <div class="sum-tag">👟 体力 <b>★★☆☆☆</b> 比昨天轻松</div>
+  </div>
+</section>
+
+<!-- ========== D6 ========== -->
+<section class="day" id="d6">
+  <div class="day-head">
+    <div class="day-badge teal">6</div>
+    <div class="day-info">
+      <h2>归途 · 带着山河回家</h2>
+      <div class="meta">5月6日 周三 · 恩施→北京</div>
+    </div>
+  </div>
+  <table class="tl-table">
+    <thead><tr><th>时间</th><th>行动</th><th>费用</th></tr></thead>
+    <tbody>
+      <tr><td class="t-time">08:00</td><td class="t-action">睡到自然醒，享用早餐</td><td class="t-cost">—</td></tr>
+      <tr><td class="t-time">10:00</td><td class="t-action">自由活动 · 买特产（玉露茶/腊肉/土豆）</td><td class="t-cost">¥200</td></tr>
+      <tr><td class="t-time">12:00</td><td class="t-action">退房 · 午餐</td><td class="t-cost">¥60</td></tr>
+      <tr><td class="t-time">13:30</td><td class="t-action">打车前往恩施许家坪机场</td><td class="t-cost">¥70</td></tr>
+      <tr class="transport"><td class="t-time">16:05</td><td class="t-action">恩施 → 北京大兴 <span class="hl hl-plane">✈ 飞行2h10m</span></td><td class="t-cost">¥800+</td></tr>
+      <tr><td class="t-time">18:15</td><td class="t-action">抵达北京 · 旅程结束 🏠</td><td class="t-cost">—</td></tr>
+    </tbody>
+  </table>
+  <div class="summary">
+    <div class="sum-tag">🎁 特产推荐 <b>恩施玉露 · 土家腊肉 · 小土豆</b></div>
+    <div class="sum-tag">⚠️ <b>13:30前</b>出发去机场</div>
+  </div>
+</section>
+
+<div class="footer">
+  鑫之路书 · 鄂西秘境 · 2026 EDITION<br>
+  <a href="https://oriri-101.github.io/xinzhi-roadbook/" style="color:var(--gold);text-decoration:none;">查看完整路书 →</a>
+</div>
+
+<script>
+// Sticky nav highlight
+const days = document.querySelectorAll('.day');
+const navLinks = document.querySelectorAll('.day-nav a');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const id = e.target.id;
+      const link = document.querySelector(`.day-nav a[href="#${id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+days.forEach(d => obs.observe(d));
+</script>
+
+</body>
+</html>
