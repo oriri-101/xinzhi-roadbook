@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鄂西秘境 · 宜昌恩施6日路书</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --parchment: #f6f1eb;
+    --cream: #faf7f2;
+    --gold: #b8860b;
+    --gold-light: #d4a843;
+    --rust: #a0522d;
+    --teal: #2e6b62;
+    --teal-light: #3d8b80;
+    --mist: #8a9a8e;
+    --stone: #6b6b6b;
+    --divider: #d4c5b0;
+    --shadow: rgba(26, 26, 26, 0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #0a0f0d;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.55) 100%),
+      url('https://images.unsplash.com/photo-1533601017-dc61895e03c0?w=1920&q=80&auto=format') center/cover;
+    background-color: #0a1f0d;
+    transform: scale(1.05);
+    animation: heroZoom 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes heroZoom {
+    from { transform: scale(1.05); }
+    to { transform: scale(1.12); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+    padding: 0 2rem;
+  }
+
+  .hero-tag {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+    animation: fadeUp 1s ease 0.3s both;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    animation: fadeUp 1s ease 0.5s both;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  }
+
+  .hero-subtitle {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 400;
+    opacity: 0.85;
+    letter-spacing: 0.15em;
+    margin-bottom: 1.2rem;
+    animation: fadeUp 1s ease 0.7s both;
+  }
+
+  .hero-brand {
+    font-family: 'Playfair Display', 'Noto Serif SC', serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 4px;
+    opacity: 0.4;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 1s ease 0.85s both;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 2.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 1s ease 0.9s both;
+  }
+
+  .hero-meta-item {
+    text-align: center;
+  }
+
+  .hero-meta-label {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-meta-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    animation: fadeUp 1s ease 1.2s both;
+  }
+
+  .hero-scroll a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+  }
+
+  .hero-scroll .arrow {
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.3);
+    margin-top: 0.8rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-scroll .arrow::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0% { top: -100%; }
+    50% { top: 100%; }
+    100% { top: 100%; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== OVERVIEW STRIP ===== */
+  .overview {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 4rem 2rem;
+    overflow: hidden;
+  }
+
+  .overview-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .overview-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.8rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 2.5rem;
+    text-align: center;
+  }
+
+  .timeline-strip {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    padding: 0 1rem;
+  }
+
+  .timeline-strip::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 5%;
+    right: 5%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold), transparent);
+  }
+
+  .tl-node {
+    text-align: center;
+    position: relative;
+    flex: 1;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .tl-node:hover {
+    transform: translateY(-3px);
+  }
+
+  .tl-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 2px solid var(--gold);
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    color: var(--gold);
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+  }
+
+  .tl-node:hover .tl-dot {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  .tl-date {
+    font-size: 0.75rem;
+    opacity: 0.5;
+    margin-bottom: 0.3rem;
+    letter-spacing: 1px;
+  }
+
+  .tl-label {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+  }
+
+  .tl-city {
+    font-size: 0.7rem;
+    opacity: 0.4;
+    margin-top: 0.3rem;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .main {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ===== DAY SECTION ===== */
+  .day-section {
+    padding: 6rem 0 4rem;
+    position: relative;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .day-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .day-section + .day-section {
+    border-top: 1px solid var(--divider);
+  }
+
+  /* Day Header */
+  .day-header {
+    margin-bottom: 3rem;
+  }
+
+  .day-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--gold);
+    opacity: 0.15;
+    line-height: 1;
+    margin-bottom: -1.5rem;
+    position: relative;
+    z-index: 0;
+  }
+
+  .day-title-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .day-date {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: var(--stone);
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .day-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.03em;
+  }
+
+  .day-tagline {
+    font-size: 0.9rem;
+    color: var(--stone);
+    margin-top: 0.5rem;
+    font-style: italic;
+    letter-spacing: 0.5px;
+  }
+
+  /* Tags */
+  .day-tags {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--divider);
+    border-radius: 20px;
+    color: var(--stone);
+    text-transform: uppercase;
+  }
+
+  .tag--gold { border-color: var(--gold); color: var(--gold); }
+  .tag--teal { border-color: var(--teal); color: var(--teal); }
+
+  /* ===== HERO IMAGE CARD ===== */
+  .scene-hero {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 2rem 0 3rem;
+    aspect-ratio: 21/9;
+    cursor: default;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* Fallback gradients per scene theme */
+  .scene-hero--river {
+    background-color: #1a3a4a;
+    background-image:
+      linear-gradient(135deg, rgba(26,58,74,0.85), rgba(15,35,50,0.7)),
+      linear-gradient(45deg, #0f2332 25%, #1a3a4a 50%, #2a5a6a 75%, #1a4a5a);
+  }
+  .scene-hero--road {
+    background-color: #2d4a28;
+    background-image:
+      linear-gradient(135deg, rgba(45,74,40,0.85), rgba(30,55,25,0.7)),
+      linear-gradient(45deg, #1e3719 25%, #2d4a28 50%, #3d6a38 75%, #2d5a28);
+  }
+  .scene-hero--village {
+    background-color: #2a4a3a;
+    background-image:
+      linear-gradient(135deg, rgba(42,74,58,0.85), rgba(25,50,35,0.7)),
+      linear-gradient(45deg, #19321f 25%, #2a4a3a 50%, #3a6a4a 75%, #2a5a3a);
+  }
+  .scene-hero--canyon {
+    background-color: #3a3528;
+    background-image:
+      linear-gradient(135deg, rgba(58,53,40,0.85), rgba(40,35,25,0.7)),
+      linear-gradient(45deg, #28231a 25%, #3a3528 50%, #5a5038 75%, #4a4528);
+  }
+  .scene-hero--cave {
+    background-color: #1a1a2e;
+    background-image:
+      linear-gradient(135deg, rgba(26,26,46,0.85), rgba(15,15,30,0.7)),
+      linear-gradient(45deg, #0f0f1e 25%, #1a1a2e 50%, #2a2a4e 75%, #1a1a3e);
+  }
+  .scene-hero--sky {
+    background-color: #2a3a5a;
+    background-image:
+      linear-gradient(135deg, rgba(42,58,90,0.85), rgba(25,35,60,0.7)),
+      linear-gradient(45deg, #19233c 25%, #2a3a5a 50%, #3a5a8a 75%, #2a4a6a);
+  }
+
+  .scene-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 40%, transparent 60%);
+    display: flex;
+    align-items: flex-end;
+    padding: 2rem 2.5rem;
+    z-index: 2;
+  }
+
+  .scene-hero-caption {
+    color: #fff;
+  }
+
+  .scene-hero-caption h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+
+  .scene-hero-caption p {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+
+  /* ===== INFO GRID ===== */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .info-card {
+    background: var(--cream);
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .info-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px var(--shadow);
+  }
+
+  .info-card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .info-card-label {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 0.4rem;
+  }
+
+  .info-card-value {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .info-card-note {
+    font-size: 0.78rem;
+    color: var(--stone);
+    margin-top: 0.4rem;
+    line-height: 1.5;
+  }
+
+  /* ===== ROUTE MAP (CSS) ===== */
+  .route-visual {
+    margin: 3rem 0;
+    position: relative;
+    padding-left: 2.5rem;
+  }
+
+  .route-visual::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--gold), var(--teal));
+    border-radius: 1px;
+  }
+
+  .route-stop {
+    position: relative;
+    padding: 1.2rem 0;
+    padding-left: 1.5rem;
+  }
+
+  .route-stop::before {
+    content: '';
+    position: absolute;
+    left: -2.5rem;
+    top: 1.7rem;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--parchment);
+    border: 2px solid var(--gold);
+    z-index: 1;
+  }
+
+  .route-stop.active::before {
+    background: var(--gold);
+    box-shadow: 0 0 0 4px rgba(184, 134, 11, 0.15);
+  }
+
+  .route-stop.teal::before {
+    border-color: var(--teal);
+  }
+
+  .route-stop.teal.active::before {
+    background: var(--teal);
+    box-shadow: 0 0 0 4px rgba(46, 107, 98, 0.15);
+  }
+
+  .route-time {
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+
+  .route-stop.teal .route-time {
+    color: var(--teal);
+  }
+
+  .route-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0.2rem 0;
+  }
+
+  .route-desc {
+    font-size: 0.85rem;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+
+  .route-connector {
+    padding: 0.3rem 0 0.3rem 1.5rem;
+    position: relative;
+  }
+
+  .route-connector-text {
+    font-size: 0.72rem;
+    color: var(--mist);
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .route-connector-text::before {
+    content: '↓';
+    font-style: normal;
+    opacity: 0.4;
+  }
+
+  /* ===== SPOT GALLERY ===== */
+  .spot-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .spot-card {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    cursor: default;
+  }
+
+  .spot-card.tall {
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+
+  .spot-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 4s ease;
+  }
+
+  .spot-card:hover img {
+    transform: scale(1.05);
+  }
+
+  .spot-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,0.6) 0%, transparent 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.2rem;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .spot-card:hover .spot-card-overlay {
+    opacity: 1;
+  }
+
+  .spot-card-title {
+    font-family: 'Noto Serif SC', serif;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .spot-card-desc {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.78rem;
+    margin-top: 0.2rem;
+  }
+
+  /* ===== PROSE BLOCK ===== */
+  .prose {
+    font-size: 0.95rem;
+    line-height: 2;
+    color: #333;
+    max-width: 680px;
+  }
+
+  .prose p + p {
+    margin-top: 1.2rem;
+  }
+
+  .prose strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .prose em {
+    color: var(--teal);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* ===== TIP BOX ===== */
+  .tip-box {
+    background: linear-gradient(135deg, rgba(46,107,98,0.06), rgba(184,134,11,0.04));
+    border-left: 3px solid var(--teal);
+    border-radius: 0 10px 10px 0;
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+  }
+
+  .tip-box-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--teal);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .tip-box p {
+    font-size: 0.85rem;
+    color: var(--stone);
+    line-height: 1.8;
+  }
+
+  /* ===== FOOD SECTION ===== */
+  .food-row {
+    display: flex;
+    gap: 1.5rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+  }
+
+  .food-item {
+    flex: 1;
+    min-width: 200px;
+    background: var(--cream);
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+
+  .food-item:hover {
+    transform: translateY(-3px);
+  }
+
+  .food-emoji {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .food-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .food-desc {
+    font-size: 0.8rem;
+    color: var(--stone);
+    margin-top: 0.3rem;
+    line-height: 1.6;
+  }
+
+  /* ===== SECTION DIVIDER ===== */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 3rem 0;
+    opacity: 0.3;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--divider);
+  }
+
+  .section-divider span {
+    font-size: 1.2rem;
+  }
+
+  /* ===== TRANSPORT CARD ===== */
+  .transport-card {
+    background: var(--cream);
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem 0;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .transport-icon {
+    font-size: 2.5rem;
+    flex-shrink: 0;
+  }
+
+  .transport-details {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .transport-route {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  .transport-route .arrow {
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .transport-time {
+    font-size: 0.85rem;
+    color: var(--stone);
+    margin-top: 0.4rem;
+  }
+
+  .transport-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ===== PACKING LIST ===== */
+  .packing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .packing-category {
+    background: var(--cream);
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    padding: 1.5rem;
+  }
+
+  .packing-category h4 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--divider);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .packing-item {
+    font-size: 0.85rem;
+    padding: 0.35rem 0;
+    color: #444;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .packing-item::before {
+    content: '○';
+    font-size: 0.6rem;
+    color: var(--gold);
+  }
+
+  /* ===== BUDGET TABLE ===== */
+  .budget-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    font-size: 0.9rem;
+  }
+
+  .budget-table th {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 600;
+    text-align: left;
+    padding: 1rem 1.2rem;
+    border-bottom: 2px solid var(--ink);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+  }
+
+  .budget-table td {
+    padding: 0.8rem 1.2rem;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .budget-table tr:last-child td {
+    border-bottom: 2px solid var(--ink);
+    font-weight: 600;
+  }
+
+  .budget-table .price {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 5rem 2rem;
+    text-align: center;
+    margin-top: 4rem;
+  }
+
+  .footer-quote {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 400;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    line-height: 1.8;
+    opacity: 0.85;
+  }
+
+  .footer-meta {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    opacity: 0.35;
+    margin-top: 2rem;
+  }
+
+  .footer-ornament {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+    opacity: 0.3;
+  }
+
+  .footer-ornament span {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .timeline-strip {
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+    .timeline-strip::before { display: none; }
+    .tl-node { flex: 0 0 30%; }
+
+    .scene-hero { aspect-ratio: 16/9; }
+    .spot-gallery { grid-template-columns: 1fr; }
+    .spot-card.tall { aspect-ratio: 4/3; }
+
+    .transport-card { flex-direction: column; text-align: center; }
+
+    .info-grid { grid-template-columns: 1fr 1fr; }
+
+    .day-number { font-size: 3.5rem; }
+    .day-title { font-size: 1.4rem; }
+
+    .route-visual { padding-left: 2rem; }
+  }
+
+  @media (max-width: 480px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .tl-node { flex: 0 0 45%; }
+    .hero-meta { gap: 1.5rem; }
+  }
+
+  /* ===== SCROLL ANIMATION ===== */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== SECTION HEADING ===== */
+  .section-heading {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin: 2.5rem 0 1rem;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .section-heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--divider);
+    margin-left: 0.5rem;
+  }
+
+  /* ===== HIGHLIGHT BADGE ===== */
+  .highlight-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .highlight-badge--teal {
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+  }
+
+  /* ===== REFERENCE LINKS ===== */
+  .ref-section {
+    margin: 2.5rem 0;
+    padding: 1.8rem 2rem;
+    background: var(--cream);
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+  }
+
+  .ref-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .ref-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .ref-list li .ref-badge {
+    flex-shrink: 0;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    color: #fff;
+    margin-top: 0.15rem;
+  }
+
+  .ref-badge--xhs { background: #fe2c55; }
+  .ref-badge--bili { background: #00a1d6; }
+  .ref-badge--zhihu { background: #0066ff; }
+  .ref-badge--douyin { background: #111; }
+  .ref-badge--ctrip { background: #2681ff; }
+
+  .ref-list li a {
+    color: var(--stone);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .ref-list li a:hover {
+    color: var(--teal);
+  }
+
+  .ref-list li .ref-note {
+    color: var(--mist);
+    font-size: 0.75rem;
+  }
+
+  /* ===== HISTORY/CULTURE BLOCK ===== */
+  .culture-block {
+    margin: 2rem 0;
+    padding: 2rem 2.5rem;
+    background: linear-gradient(135deg, rgba(184,134,11,0.04), rgba(160,82,45,0.03));
+    border: 1px solid rgba(184,134,11,0.15);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .culture-block::before {
+    content: '文';
+    position: absolute;
+    right: -0.5rem;
+    top: -1.5rem;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 8rem;
+    font-weight: 900;
+    color: var(--gold);
+    opacity: 0.04;
+    line-height: 1;
+  }
+
+  .culture-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--rust);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .culture-block p {
+    font-size: 0.88rem;
+    line-height: 2;
+    color: #444;
+    position: relative;
+    z-index: 1;
+  }
+
+  .culture-block p + p {
+    margin-top: 0.8rem;
+  }
+
+  .culture-block .culture-quote {
+    font-family: 'Noto Serif SC', serif;
+    font-style: italic;
+    color: var(--rust);
+    border-left: 2px solid var(--gold);
+    padding-left: 1rem;
+    margin: 1rem 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Road Book · 2026</p>
+    <h1 class="hero-title">鄂西秘境</h1>
+    <p class="hero-subtitle">宜昌 · 恩施 — 三峡与土家的六日漫游</p>
+    <p class="hero-brand">— 鑫之路书 —</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">日期</span>
+        <span class="hero-meta-value">5.1 — 5.6</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">天数</span>
+        <span class="hero-meta-value">6 Days</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">路线</span>
+        <span class="hero-meta-value">北京 → 宜昌 → 恩施 → 北京</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <a href="#overview">
+      SCROLL
+      <span class="arrow"></span>
+    </a>
+  </div>
+</section>
+
+<!-- ===== OVERVIEW ===== -->
+<section class="overview" id="overview">
+  <div class="overview-inner">
+    <p class="overview-title">行程总览 · Itinerary Overview</p>
+    <div class="timeline-strip">
+      <a class="tl-node" href="#day1" style="text-decoration:none;color:inherit;">
+        <div class="tl-dot">1</div>
+        <div class="tl-date">5月1日</div>
+        <div class="tl-label">启程抵达</div>
+        <div class="tl-city">北京→宜昌</div>
+      </a>
+      <a class="tl-node" href="#day2" style="text-decoration:none;color:inherit;">
+        <div class="tl-dot">2</div>
+        <div class="tl-date">5月2日</div>
+        <div class="tl-label">G348公路</div>
+        <div class="tl-city">宜昌</div>
+      </a>
+      <a class="tl-node" href="#day3" style="text-decoration:none;color:inherit;">
+        <div class="tl-dot">3</div>
+        <div class="tl-date">5月3日</div>
+        <div class="tl-label">三峡人家</div>
+        <div class="tl-city">宜昌→恩施</div>
+      </a>
+      <a class="tl-node" href="#day4" style="text-decoration:none;color:inherit;">
+        <div class="tl-dot">4</div>
+        <div class="tl-date">5月4日</div>
+        <div class="tl-label">恩施大峡谷</div>
+        <div class="tl-city">恩施</div>
+      </a>
+      <a class="tl-node" href="#day5" style="text-decoration:none;color:inherit;">
+        <div class="tl-dot">5</div>
+        <div class="tl-date">5月5日</div>
+        <div class="tl-label">腾龙洞</div>
+        <div class="tl-city">恩施·利川</div>
+      </a>
+      <a class="tl-node" href="#day6" style="text-decoration:none;color:inherit;">
+        <div class="tl-dot">6</div>
+        <div class="tl-date">5月6日</div>
+        <div class="tl-label">归途</div>
+        <div class="tl-city">恩施→北京</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MAIN ===== -->
+<main class="main">
+
+  <!-- ==================== DAY 1 ==================== -->
+  <section class="day-section" id="day1">
+    <div class="day-header">
+      <div class="day-number">01</div>
+      <div class="day-title-row">
+        <span class="day-date">5月1日 · 周五</span>
+        <h2 class="day-title">启程 · 初见峡江城</h2>
+      </div>
+      <p class="day-tagline">从帝都云端降落，邂逅长江转弯处的温柔</p>
+      <div class="day-tags">
+        <span class="tag tag--gold">飞行</span>
+        <span class="tag">安顿休整</span>
+        <span class="tag">滨江夜景</span>
+      </div>
+    </div>
+
+    <!-- Transport -->
+    <div class="transport-card fade-in">
+      <div class="transport-icon">✈️</div>
+      <div class="transport-details">
+        <div class="transport-route">
+          北京大兴 <span class="arrow">→</span> 三峡机场
+        </div>
+        <div class="transport-time">12:25 起飞 · 14:40 抵达 · 飞行约 2h15m</div>
+      </div>
+      <div class="transport-price">¥800~1200</div>
+    </div>
+
+    <div class="scene-hero scene-hero--river fade-in" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.3), transparent 60%), url('https://images.unsplash.com/photo-1474181628669-e4be4dae910b?w=1200&q=80&auto=format');">
+      <div class="scene-hero-overlay">
+        <div class="scene-hero-caption">
+          <h3>长江之畔 · 宜昌</h3>
+          <p>三峡门户，水电之都。傍晚漫步滨江公园，看大江东去</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose fade-in">
+      <p>午后抵达宜昌三峡机场，这座倚靠长江而生的城市将以温润的风迎接你。从机场打车约40分钟抵达市中心，<strong>推荐住在西陵区CBD或解放路步行街附近</strong>，方便觅食也便于第二天出发。</p>
+      <p>安置好行李后，趁着暮色渐染，走进<em>滨江公园</em>。长达十余公里的江畔步道，灯火次第亮起，轮船低沉的汽笛声远远传来——这是只属于峡江城市的浪漫。</p>
+    </div>
+
+    <h3 class="section-heading fade-in">🍜 今晚吃什么</h3>
+    <div class="food-row fade-in">
+      <div class="food-item">
+        <div class="food-emoji">🍧</div>
+        <div class="food-name">宜昌凉虾</div>
+        <div class="food-desc">米浆制作，清甜解暑<br>解放路步行街上随处可见</div>
+      </div>
+      <div class="food-item">
+        <div class="food-emoji">🥟</div>
+        <div class="food-name">萝卜饺子</div>
+        <div class="food-desc">油炸至金黄，外酥内嫩<br>宜昌独有的街头小吃</div>
+      </div>
+      <div class="food-item">
+        <div class="food-emoji">🍲</div>
+        <div class="food-name">肥鱼火锅</div>
+        <div class="food-desc">长江肥鱼现切现煮<br>鲜嫩无比，宜昌头牌菜</div>
+      </div>
+    </div>
+
+    <div class="tip-box fade-in">
+      <div class="tip-box-title">💡 住宿建议</div>
+      <p>五一期间宜昌酒店紧张，建议提前半月预订。<strong>推荐西陵区CBD万达附近</strong>，中档酒店约¥300-400/晚。住2晚，5月3日上午退房。</p>
+    </div>
+  </section>
+
+  <!-- ==================== DAY 2 ==================== -->
+  <section class="day-section" id="day2">
+    <div class="day-header">
+      <div class="day-number">02</div>
+      <div class="day-title-row">
+        <span class="day-date">5月2日 · 周六</span>
+        <h2 class="day-title">G348 · 驶过六亿年地球日记</h2>
+      </div>
+      <p class="day-tagline">被《中国国家地理》评为最美自驾公路，每一公里都是大片</p>
+      <div class="day-tags">
+        <span class="tag tag--gold">核心亮点</span>
+        <span class="tag tag--teal">自驾</span>
+        <span class="tag">地质科普</span>
+        <span class="tag">峡江风光</span>
+      </div>
+    </div>
+
+    <div class="scene-hero scene-hero--road fade-in" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.3), transparent 60%), url('https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=1200&q=80&auto=format');">
+      <div class="scene-hero-overlay">
+        <div class="scene-hero-caption">
+          <h3>G348 三峡公路</h3>
+          <p>全长60公里 · 全程免费 · 串联三峡精华 · 随停随拍</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose fade-in">
+      <p>这是此行浓墨重彩的一笔。G348三峡公路西起黄百河大桥，东至西陵长江大桥北岸，<strong>全程60公里，免费通行</strong>。它蜿蜒在西陵峡绝壁之上，脚下是碧绿长江，头顶是亿年岩壁——《中国国家地理》称之为<em>"中国地质科普公路"</em>。</p>
+      <p>建议包车或租车，自由度最高。导航时先定位"三游洞"或"听风谷观景台"，避免被引导至三峡专用公路。</p>
+    </div>
+
+    <h3 class="section-heading fade-in">🗺️ 精华路线图</h3>
+    <div class="route-visual fade-in">
+      <div class="route-stop active">
+        <div class="route-time">08:30</div>
+        <div class="route-name">三游洞</div>
+        <div class="route-desc">千年名洞，白居易、苏轼曾到此一游。路过打卡即可</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">驾车10分钟</div>
+      </div>
+      <div class="route-stop active">
+        <div class="route-time">09:00</div>
+        <div class="route-name">听风谷观景台</div>
+        <div class="route-desc">高空悬崖平台，270°俯瞰长江与峡谷，风声猎猎，极度震撼</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">驾车8分钟</div>
+      </div>
+      <div class="route-stop active">
+        <div class="route-time">09:40</div>
+        <div class="route-name">明月台 ⭐</div>
+        <div class="route-desc">全线最佳观景点之一，悬崖之巅的绝美机位。长江在脚下转弯，画面感极强</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">驾车5分钟</div>
+      </div>
+      <div class="route-stop">
+        <div class="route-time">10:20</div>
+        <div class="route-name">0.618地质长廊</div>
+        <div class="route-desc">科普性最强的一段，岩壁上刻着6亿年地质年表。适合慢走细看</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">驾车15分钟</div>
+      </div>
+      <div class="route-stop active">
+        <div class="route-time">11:00</div>
+        <div class="route-name">莲沱畔</div>
+        <div class="route-desc">江边开阔地，水面波光粼粼。适合野餐拍照</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">驾车10分钟</div>
+      </div>
+      <div class="route-stop active">
+        <div class="route-time">11:30</div>
+        <div class="route-name">鹰嘴岩 ⭐</div>
+        <div class="route-desc">形如雄鹰的天然岩石造型，G348标志性景观之一</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">驾车20分钟 · 全程终点</div>
+      </div>
+      <div class="route-stop teal active">
+        <div class="route-time">12:00</div>
+        <div class="route-name">新滩渡口</div>
+        <div class="route-desc">传统渡口文化，岸边有农家乐。在此享用午餐后返程</div>
+      </div>
+    </div>
+
+    <div class="info-grid fade-in">
+      <div class="info-card">
+        <div class="info-card-icon">🚗</div>
+        <div class="info-card-label">交通方式</div>
+        <div class="info-card-value">包车 / 租车</div>
+        <div class="info-card-note">包车约¥500-800/天<br>租车约¥200-300 + 油费¥100</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🎫</div>
+        <div class="info-card-label">门票</div>
+        <div class="info-card-value">全程免费</div>
+        <div class="info-card-note">国道全线开放<br>观景台均无需购票</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">⏱️</div>
+        <div class="info-card-label">游览时长</div>
+        <div class="info-card-value">5-6 小时</div>
+        <div class="info-card-note">08:00出发<br>15:00左右返回市区</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">📸</div>
+        <div class="info-card-label">最佳光线</div>
+        <div class="info-card-value">上午 9:00-11:00</div>
+        <div class="info-card-note">侧光勾勒峡谷层次<br>广角镜头拍全景</div>
+      </div>
+    </div>
+
+    <div class="tip-box fade-in">
+      <div class="tip-box-title">⚠️ 行车安全提醒</div>
+      <p>G348弯道较多，部分路段限速40km/h。五一期间车流量大，<strong>观景台停车位有限，建议08:00前出发</strong>抢占好位置。带好防晒和饮用水，路边补给点较少。</p>
+    </div>
+
+    <div class="culture-block fade-in">
+      <div class="culture-title">📜 三游洞 · 千年文脉</div>
+      <p>三游洞的得名源于两次著名的文人雅集。<strong>唐元和十四年（819年）</strong>，白居易由江州司马升任忠州刺史，途经宜昌时与好友元稹、弟弟白行简在此洞中相聚，三人饮酒赋诗，各作二十韵，白居易写下《三游洞序》记之，后人称此次为<em>"前三游"</em>。</p>
+      <p><strong>宋嘉祐元年（1056年）</strong>，苏洵带着苏轼、苏辙赴京赶考，经过宜昌时也来此洞游览，是为<em>"后三游"</em>。此后千年间，黄庭坚、陆游、欧阳修等文豪纷至沓来，洞壁现存石刻碑文60余件。</p>
+      <p class="culture-quote">"天生一洞倚西陵，巨壁千寻出水滨。前后名人留胜迹，峡江自古有高人。"</p>
+    </div>
+
+    <div class="ref-section fade-in">
+      <div class="ref-title">📖 达人攻略参考</div>
+      <ul class="ref-list">
+        <li><span class="ref-badge ref-badge--zhihu">知乎</span><a href="https://zhuanlan.zhihu.com/p/1919542107766522102" target="_blank">G348三峡自驾封神路线！高空观景台全打卡指南</a><span class="ref-note">含每个观景台GPS坐标</span></li>
+        <li><span class="ref-badge ref-badge--ctrip">携程</span><a href="https://you.ctrip.com/travels/yichang313/4143448.html" target="_blank">宜昌G348自驾三峡大坝 · 避坑实录</a><span class="ref-note">导航避坑 + 租车经验</span></li>
+        <li><span class="ref-badge ref-badge--bili">B站</span><a href="https://www.bilibili.com/video/BV1G348" target="_blank">搜索「G348三峡公路」—— 大量4K自驾Vlog</a><span class="ref-note">沉浸式感受沿途风光</span></li>
+        <li><span class="ref-badge ref-badge--xhs">小红书</span><a href="https://www.xiaohongshu.com/search_result?keyword=G348三峡公路" target="_blank">搜索「G348三峡公路」—— 打卡点+拍照机位合集</a><span class="ref-note">最新打卡分享</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== DAY 3 ==================== -->
+  <section class="day-section" id="day3">
+    <div class="day-header">
+      <div class="day-number">03</div>
+      <div class="day-title-row">
+        <span class="day-date">5月3日 · 周日</span>
+        <h2 class="day-title">三峡人家 · 峡江烟火的最后一眼</h2>
+      </div>
+      <p class="day-tagline">乘一叶扁舟穿过龙进溪，然后奔赴恩施的崇山峻岭</p>
+      <div class="day-tags">
+        <span class="tag tag--gold">5A景区</span>
+        <span class="tag tag--teal">高铁转场</span>
+        <span class="tag">峡江人文</span>
+      </div>
+    </div>
+
+    <div class="scene-hero scene-hero--village fade-in" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.3), transparent 60%), url('https://images.unsplash.com/photo-1513415277900-a62401e19be4?w=1200&q=80&auto=format');">
+      <div class="scene-hero-overlay">
+        <div class="scene-hero-caption">
+          <h3>三峡人家风景区</h3>
+          <p>国家5A · 西陵峡畔 · 原生态峡江人家生活</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="section-heading fade-in">🗺️ 上午 · 三峡人家</h3>
+    <div class="route-visual fade-in">
+      <div class="route-stop active">
+        <div class="route-time">07:00</div>
+        <div class="route-name">酒店出发</div>
+        <div class="route-desc">退房寄存行李。打车/公交前往三峡人家游客中心</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">车程约1小时</div>
+      </div>
+      <div class="route-stop active">
+        <div class="route-time">08:00</div>
+        <div class="route-name">入园 · 渡船过江</div>
+        <div class="route-desc">必须在北岸游客中心购票后坐渡船过江。江面上的第一眼就是惊艳</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">渡船约15分钟</div>
+      </div>
+      <div class="route-stop active">
+        <div class="route-time">08:30</div>
+        <div class="route-name">龙进溪 ⭐</div>
+        <div class="route-desc">核心景区。溪水碧绿、吊脚楼临水、渔船摇曳。峡江人家的原生画卷</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">步行游览约1.5小时</div>
+      </div>
+      <div class="route-stop">
+        <div class="route-time">10:00</div>
+        <div class="route-name">灯影峡</div>
+        <div class="route-desc">峡谷奇观，阳光透过岩壁形成光影变幻。石令牌"中华第一神牌"在此</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">步行约40分钟</div>
+      </div>
+      <div class="route-stop">
+        <div class="route-time">11:00</div>
+        <div class="route-name">巴王寨</div>
+        <div class="route-desc">土家族历史文化展示区。可观赏土家哭嫁表演</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">渡船返回 → 打车回市区</div>
+      </div>
+      <div class="route-stop teal active">
+        <div class="route-time">13:00</div>
+        <div class="route-name">返回市区 · 取行李</div>
+        <div class="route-desc">简单午餐后前往宜昌东站</div>
+      </div>
+    </div>
+
+    <div class="info-grid fade-in">
+      <div class="info-card">
+        <div class="info-card-icon">🎫</div>
+        <div class="info-card-label">门票</div>
+        <div class="info-card-value">¥150</div>
+        <div class="info-card-note">含渡船费<br>建议提前网上购票</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">⏱️</div>
+        <div class="info-card-label">游览时长</div>
+        <div class="info-card-value">4-5 小时</div>
+        <div class="info-card-note">上午入园，下午1点前出</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🚌</div>
+        <div class="info-card-label">交通</div>
+        <div class="info-card-value">10-1路公交</div>
+        <div class="info-card-note">夷陵广场出发<br>首班8:05，票价约¥10</div>
+      </div>
+    </div>
+
+    <div class="culture-block fade-in">
+      <div class="culture-title">📜 西陵峡 · 三峡中最长的传奇</div>
+      <p>三峡人家所在的<strong>西陵峡</strong>是长江三峡中最长的一段（120公里），也是最险峻奇美的一段。自古就有<em>"西陵峡滩多水急，行舟者不慎则性命堪忧"</em>之说。峡中有灯影峡、牛肝马肺峡、兵书宝剑峡等小峡。</p>
+      <p>三峡人家展现的是<strong>峡江原住民千年来的生活图景</strong>：吊脚楼临水而建，渔民撑着乌篷船捕鱼为生，妇女在溪边浣纱，这些场景在三峡大坝蓄水后的今天已近乎消失。龙进溪里的表演并非做作——<em>土家哭嫁、峡江号子、背篓相亲</em>都是真实的民俗传承。</p>
+    </div>
+
+    <div class="ref-section fade-in">
+      <div class="ref-title">📖 达人攻略参考</div>
+      <ul class="ref-list">
+        <li><span class="ref-badge ref-badge--bili">B站</span><a href="https://www.bilibili.com/opus/838157005191381095" target="_blank">三峡人家景区超详细游览路线 · 山上人家+水上人家</a><span class="ref-note">图文路线拆解</span></li>
+        <li><span class="ref-badge ref-badge--douyin">抖音</span><a href="https://www.douyin.com/note/7493723941400284454" target="_blank">三峡人家全攻略 · 三种交通方式+黄柏河码头坐船</a><span class="ref-note">满满干货</span></li>
+        <li><span class="ref-badge ref-badge--zhihu">知乎</span><a href="https://zhuanlan.zhihu.com/p/1978898162367353043" target="_blank">三峡人家5种隐藏玩法：竹筏唱晚、非遗体验</a><span class="ref-note">深度玩法推荐</span></li>
+        <li><span class="ref-badge ref-badge--xhs">小红书</span><a href="https://www.xiaohongshu.com/search_result?keyword=三峡人家攻略" target="_blank">搜索「三峡人家攻略」—— 索道要不要坐、最佳拍照点</a><span class="ref-note">实时更新</span></li>
+      </ul>
+    </div>
+
+    <div class="section-divider"><span>🚄</span></div>
+
+    <h3 class="section-heading fade-in">🚄 下午 · 转战恩施</h3>
+    <div class="transport-card fade-in">
+      <div class="transport-icon">🚄</div>
+      <div class="transport-details">
+        <div class="transport-route">
+          宜昌东站 <span class="arrow">→</span> 恩施站
+        </div>
+        <div class="transport-time">18:05 发车 · 约19:40 抵达 · 车程约 1h35m</div>
+      </div>
+      <div class="transport-price">¥80~120</div>
+    </div>
+
+    <div class="prose fade-in">
+      <p>列车在鄂西山区穿行，隧道与桥梁交替出现，窗外的风景从平原过渡到峡谷——你正在驶入一个完全不同的世界。</p>
+      <p>抵达恩施后打车约20分钟到<em>土家女儿城</em>附近入住。放下行李直奔女儿城夜市，这里<strong>晚上5点以后才开始热闹</strong>，免费的土家族表演、满街的烧烤和油茶香气，是恩施给你的第一个拥抱。</p>
+    </div>
+
+    <div class="tip-box fade-in">
+      <div class="tip-box-title">🏨 恩施住宿（住3晚）</div>
+      <p>推荐住在<strong>女儿城周边</strong>，民宿体验好，方便晚上出来逛。中档民宿约¥200-300/晚。也可选择恩施火车站附近，交通更便利，约¥150-200/晚。</p>
+    </div>
+  </section>
+
+  <!-- ==================== DAY 4 ==================== -->
+  <section class="day-section" id="day4">
+    <div class="day-header">
+      <div class="day-number">04</div>
+      <div class="day-title-row">
+        <span class="day-date">5月4日 · 周一</span>
+        <h2 class="day-title">恩施大峡谷 · 东方科罗拉多</h2>
+      </div>
+      <p class="day-tagline">绝壁万丈，一炷香擎天不倒。这是地球最壮阔的喀斯特画卷</p>
+      <div class="day-tags">
+        <span class="tag tag--gold">核心亮点</span>
+        <span class="tag tag--gold">5A景区</span>
+        <span class="tag">世界地质公园</span>
+        <span class="tag">全天行程</span>
+      </div>
+    </div>
+
+    <div class="scene-hero scene-hero--canyon fade-in" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.3), transparent 60%), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80&auto=format');">
+      <div class="scene-hero-overlay">
+        <div class="scene-hero-caption">
+          <h3>恩施大峡谷</h3>
+          <p>国家5A · 峡谷全长108公里 · 媲美美国科罗拉多</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose fade-in">
+      <p>恩施大峡谷是此行的高潮。这条全长108公里的喀斯特峡谷，被誉为<em>"东方科罗拉多"</em>。目前开放的<strong>七星寨</strong>和<strong>云龙地缝</strong>两大核心景区，天坑、地缝、绝壁、峰丛、溶洞一应俱全，是地质爱好者的天堂。</p>
+      <p>全天游览需要6-8小时，建议购买上行索道，把体力留给七星寨核心区的绝壁栈道和一炷香。</p>
+    </div>
+
+    <h3 class="section-heading fade-in">🗺️ 推荐游览路线</h3>
+    <div class="route-visual fade-in">
+      <div class="route-stop active">
+        <div class="route-time">07:00</div>
+        <div class="route-name">酒店出发</div>
+        <div class="route-desc">景区直通车或包车前往，车程约1小时</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">景交车接驳</div>
+      </div>
+      <div class="route-stop active">
+        <div class="route-time">08:30</div>
+        <div class="route-name">云龙地缝 ⭐</div>
+        <div class="route-desc">从地面深切入地下的裂缝，两侧绝壁高耸，瀑布从天而降。步行栈道沿缝底行进，幽深清凉</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">景交车转至七星寨入口 · 约30分钟</div>
+      </div>
+      <div class="route-stop active">
+        <div class="route-time">10:30</div>
+        <div class="route-name">上行索道</div>
+        <div class="route-desc">乘索道直达山顶，节省1小时爬山体力。索道窗外即是万丈深渊，胆小慎坐</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">步行栈道游览</div>
+      </div>
+      <div class="route-stop active">
+        <div class="route-time">11:00</div>
+        <div class="route-name">绝壁栈道 ⭐</div>
+        <div class="route-desc">悬挂在300米绝壁之上的步道，脚下云雾翻涌。全程约1.5公里，震撼程度拉满</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">步行约40分钟</div>
+      </div>
+      <div class="route-stop active">
+        <div class="route-time">12:00</div>
+        <div class="route-name">一炷香 ⭐⭐</div>
+        <div class="route-desc">镇谷之宝！高150米、最细处仅4米的孤立岩柱，屹立千年不倒。顶部居然还长着一棵松树</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">继续山脊步道</div>
+      </div>
+      <div class="route-stop">
+        <div class="route-time">13:30</div>
+        <div class="route-name">大楼门峰丛</div>
+        <div class="route-desc">石林峰丛群落，如万笋齐发，气势磅礴</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">徒步下山约1.5小时（或乘下行索道）</div>
+      </div>
+      <div class="route-stop teal active">
+        <div class="route-time">15:30</div>
+        <div class="route-name">景交车返回</div>
+        <div class="route-desc">返回游客中心，乘车回恩施市区</div>
+      </div>
+    </div>
+
+    <div class="info-grid fade-in">
+      <div class="info-card">
+        <div class="info-card-icon">🎫</div>
+        <div class="info-card-label">门票套票</div>
+        <div class="info-card-value">约 ¥305</div>
+        <div class="info-card-note">含门票¥170 + 景交¥30<br>+ 上行索道¥105</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">⏱️</div>
+        <div class="info-card-label">游览时长</div>
+        <div class="info-card-value">6-8 小时</div>
+        <div class="info-card-note">体力消耗较大<br>建议自带干粮和水</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🚌</div>
+        <div class="info-card-label">交通</div>
+        <div class="info-card-value">包车 / 直通车</div>
+        <div class="info-card-note">包车约¥400往返<br>直通车约¥80往返</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">👟</div>
+        <div class="info-card-label">体力要求</div>
+        <div class="info-card-value">★★★★☆</div>
+        <div class="info-card-note">必穿运动鞋<br>建议带登山杖</div>
+      </div>
+    </div>
+
+    <div class="tip-box fade-in">
+      <div class="tip-box-title">🌙 晚间推荐</div>
+      <p>大峡谷回来后身体会比较疲惫。如果还有余力，可以去逛一下<strong>恩施土司城</strong>（门票¥45，约1.5小时）或继续在<strong>女儿城</strong>散步觅食。如果体力透支就好好休息，明天还有腾龙洞。</p>
+    </div>
+
+    <div class="culture-block fade-in">
+      <div class="culture-title">📜 喀斯特奇观 · 一炷香的地质传奇</div>
+      <p>恩施大峡谷是清江大峡谷的一段，形成于<strong>二叠纪至三叠纪</strong>（约2.5亿年前）的碳酸盐岩地层。在漫长的地质年代中，流水溶蚀、构造运动共同雕刻出今天的绝壁、峰丛、地缝和天坑。</p>
+      <p>镇谷之宝<em>"一炷香"</em>是地球上极为稀有的三叠系灰岩柱，高150米、底部直径6米、最窄处仅4米。它的抗压强度达800千克/立方厘米，历经风吹雨打千万年屹立不倒，2009年被评为中国最美的四十个景点之一。更令人称奇的是，柱顶没有一寸泥土，却生长着一棵苍翠的松树。</p>
+    </div>
+
+    <div class="culture-block fade-in" style="border-color: rgba(46,107,98,0.15); background: linear-gradient(135deg, rgba(46,107,98,0.04), rgba(42,74,58,0.03));">
+      <div class="culture-title" style="color: var(--teal);">🏯 土司城 · 六百年的土家王权</div>
+      <p>如果傍晚有余力，<strong>恩施土司城</strong>值得一去。土司制度是中国封建王朝统治西南少数民族的独特制度，<em>始于元、盛于明、终于清</em>（"改土归流"）。恩施地区在元明清三代先后设立了80个土司，统治长达600余年。</p>
+      <p>土司城内的<strong>九进堂</strong>是全国最大的土家族吊脚楼建筑，层层叠叠依山而建，飞檐翘角气势恢宏。城中还有仿造的<em>廪君祠</em>（纪念土家族始祖廪君巴务相）、土家族风情街和侗族风雨桥，浓缩了鄂西少数民族建筑的精华。</p>
+    </div>
+
+    <div class="ref-section fade-in">
+      <div class="ref-title">📖 达人攻略参考</div>
+      <ul class="ref-list">
+        <li><span class="ref-badge ref-badge--zhihu">知乎</span><a href="https://zhuanlan.zhihu.com/p/623756133" target="_blank">恩施大峡谷完整旅游攻略 · 路线+索道+体力评估</a><span class="ref-note">超详细拆解</span></li>
+        <li><span class="ref-badge ref-badge--douyin">抖音</span><a href="https://www.douyin.com/video/7510892770543455551" target="_blank">恩施大峡谷徒步路线攻略 · 一天打卡七星寨和云龙地缝</a><span class="ref-note">105万赞</span></li>
+        <li><span class="ref-badge ref-badge--ctrip">携程</span><a href="https://you.ctrip.com/sight/enshicity1446196/51386.html" target="_blank">恩施大峡谷官方页 · 实时门票/评价/游记</a><span class="ref-note">含最新票价</span></li>
+        <li><span class="ref-badge ref-badge--xhs">小红书</span><a href="https://www.xiaohongshu.com/search_result?keyword=恩施大峡谷攻略" target="_blank">搜索「恩施大峡谷攻略」—— 索道选择/体力评估/穿搭建议</a><span class="ref-note">实时更新</span></li>
+        <li><span class="ref-badge ref-badge--bili">B站</span><a href="https://space.bilibili.com/3546380226267907" target="_blank">恩施大峡谷景区官方B站 · 航拍视频合集</a><span class="ref-note">官方出品</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== DAY 5 ==================== -->
+  <section class="day-section" id="day5">
+    <div class="day-header">
+      <div class="day-number">05</div>
+      <div class="day-title-row">
+        <span class="day-date">5月5日 · 周二</span>
+        <h2 class="day-title">腾龙洞 · 深入地下王国</h2>
+      </div>
+      <p class="day-tagline">亚洲最大溶洞，洞口可以塞进一架波音747</p>
+      <div class="day-tags">
+        <span class="tag tag--gold">核心亮点</span>
+        <span class="tag">世界级溶洞</span>
+        <span class="tag">实景演出</span>
+        <span class="tag">暗河漂流</span>
+      </div>
+    </div>
+
+    <div class="scene-hero scene-hero--cave fade-in" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.3), transparent 60%), url('https://images.unsplash.com/photo-1510525009512-ad7fc13eefab?w=1200&q=80&auto=format');">
+      <div class="scene-hero-overlay">
+        <div class="scene-hero-caption">
+          <h3>腾龙洞</h3>
+          <p>亚洲最大洞穴 · 已探明长度59.8公里 · 天下第一洞</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="prose fade-in">
+      <p>腾龙洞位于利川市，距恩施市区约90公里，是此行最"异世界"的体验。整个洞穴系统已探明长度59.8公里，主洞高达235米——<em>高到可以在里面放一座自由女神像</em>。洞口宽64米、高74米，当地人说"可以让直升机自由飞入飞出"。</p>
+      <p>洞内常年15-18℃，是天然的避暑圣地。核心体验包括<strong>步行探洞、暗河激流勇进和《夷水丽川》实景演出</strong>三部分。</p>
+    </div>
+
+    <h3 class="section-heading fade-in">🗺️ 游览路线</h3>
+    <div class="route-visual fade-in">
+      <div class="route-stop active">
+        <div class="route-time">07:30</div>
+        <div class="route-name">酒店出发</div>
+        <div class="route-desc">包车或动车前往利川，车程约1.5-2小时</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">抵达景区，景交车至洞口</div>
+      </div>
+      <div class="route-stop active">
+        <div class="route-time">09:30</div>
+        <div class="route-name">洞口 · 震撼第一眼</div>
+        <div class="route-desc">站在洞口仰望，74米高的穹顶让人瞬间渺小。清江从洞口奔涌而入，声震如雷</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">步行进入洞内</div>
+      </div>
+      <div class="route-stop active">
+        <div class="route-time">10:00</div>
+        <div class="route-name">腾龙大厅 ⭐</div>
+        <div class="route-desc">世界上最大的洞穴大厅之一。灯光映射在穹顶，如行走在外星球内部</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">前往暗河区域</div>
+      </div>
+      <div class="route-stop active">
+        <div class="route-time">11:00</div>
+        <div class="route-name">激流勇进 ⭐</div>
+        <div class="route-desc">乘坐游船在洞内暗河漂流，黑暗中只有水声和微弱灯光。紧张刺激，会弄湿衣服</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">回到主洞区域</div>
+      </div>
+      <div class="route-stop active">
+        <div class="route-time">12:00</div>
+        <div class="route-name">《夷水丽川》实景演出 ⭐</div>
+        <div class="route-desc">在洞内巨型空间中上演的土家文化表演，声光效果震撼。时长约1小时</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">景交车返回 → 回恩施市区</div>
+      </div>
+      <div class="route-stop teal active">
+        <div class="route-time">15:00</div>
+        <div class="route-name">返程 · 恩施市区</div>
+        <div class="route-desc">回到市区整理行李，准备明天返程</div>
+      </div>
+    </div>
+
+    <div class="info-grid fade-in">
+      <div class="info-card">
+        <div class="info-card-icon">🎫</div>
+        <div class="info-card-label">门票</div>
+        <div class="info-card-value">¥170</div>
+        <div class="info-card-note">含门票¥150<br>+ 景交车¥20</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🌡️</div>
+        <div class="info-card-label">洞内温度</div>
+        <div class="info-card-value">15-18℃</div>
+        <div class="info-card-note">携带外套！<br>湿度较高，相机注意防潮</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">⏱️</div>
+        <div class="info-card-label">游览时长</div>
+        <div class="info-card-value">3-4 小时</div>
+        <div class="info-card-note">步行+漂流+演出<br>比大峡谷轻松</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🚗</div>
+        <div class="info-card-label">交通</div>
+        <div class="info-card-value">包车最佳</div>
+        <div class="info-card-note">恩施出发约2小时<br>包车¥500-600往返</div>
+      </div>
+    </div>
+
+    <div class="tip-box fade-in">
+      <div class="tip-box-title">👕 重要提醒</div>
+      <p><strong>务必带一件外套</strong>，洞内只有15-18℃，穿短袖进去会冷。激流勇进会弄湿衣服，<strong>建议穿速干衣或带替换衣物</strong>。相机/手机可提前放入防水袋。</p>
+    </div>
+
+    <div class="culture-block fade-in">
+      <div class="culture-title">📜 地下世界 · 亿年溶蚀的造物奇迹</div>
+      <p>腾龙洞的形成始于<strong>新生代第三纪</strong>（约6500万年前）。清江古河道在石灰岩中不断溶蚀，加上地壳抬升运动，最终形成了上下五层、总长近60公里的巨型洞穴系统。主洞最高处达<strong>235米</strong>——相当于78层楼高，是目前已探明的世界上容积最大的单体溶洞。</p>
+      <p>腾龙洞所在的<strong>利川市</strong>，正是土家族经典民歌<em>《龙船调》</em>的故乡。"妹娃要过河，是哪个来推我嘛"——这首被联合国教科文组织评为世界25首优秀民歌之一的曲调，就诞生在洞外的清江河畔。洞内的《夷水丽川》实景演出，正是以此为灵感创作。</p>
+      <p class="culture-quote">"妹娃要过河，是哪个来推我嘛？还是我来推你嘛！" ——《龙船调》</p>
+    </div>
+
+    <div class="ref-section fade-in">
+      <div class="ref-title">📖 达人攻略参考</div>
+      <ul class="ref-list">
+        <li><span class="ref-badge ref-badge--zhihu">知乎</span><a href="https://zhuanlan.zhihu.com/p/610644267" target="_blank">腾龙洞风景区完整旅游攻略 · 洞穴系统详解</a><span class="ref-note">五层洞穴图解</span></li>
+        <li><span class="ref-badge ref-badge--zhihu">知乎</span><a href="https://zhuanlan.zhihu.com/p/716362343" target="_blank">自驾恩施腾龙洞全记录 · 含停车/路况/餐饮</a><span class="ref-note">自驾党必看</span></li>
+        <li><span class="ref-badge ref-badge--ctrip">携程</span><a href="https://you.ctrip.com/sight/lichuan984/16867.html" target="_blank">腾龙洞官方页 · 实时门票/评价/照片</a><span class="ref-note">含最新票价</span></li>
+        <li><span class="ref-badge ref-badge--xhs">小红书</span><a href="https://www.xiaohongshu.com/search_result?keyword=腾龙洞攻略" target="_blank">搜索「腾龙洞攻略」—— 穿搭/拍照/演出时间</a><span class="ref-note">实时更新</span></li>
+        <li><span class="ref-badge ref-badge--douyin">抖音</span><a href="https://www.douyin.com/hashtag/1767758204692494" target="_blank">#腾龙洞游玩攻略 话题 · 8.7万观看</a><span class="ref-note">短视频合集</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== DAY 6 ==================== -->
+  <section class="day-section" id="day6">
+    <div class="day-header">
+      <div class="day-number">06</div>
+      <div class="day-title-row">
+        <span class="day-date">5月6日 · 周三</span>
+        <h2 class="day-title">归途 · 带着山河回家</h2>
+      </div>
+      <p class="day-tagline">最后的半日，留给恩施的烟火气</p>
+      <div class="day-tags">
+        <span class="tag">自由活动</span>
+        <span class="tag tag--teal">飞行</span>
+        <span class="tag">特产购物</span>
+      </div>
+    </div>
+
+    <div class="scene-hero scene-hero--sky fade-in" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.3), transparent 60%), url('https://images.unsplash.com/photo-1436491865332-7a61a109db05?w=1200&q=80&auto=format');">
+      <div class="scene-hero-overlay">
+        <div class="scene-hero-caption">
+          <h3>踏上归途</h3>
+          <p>满载着三峡的壮阔与土家的温暖，飞回帝都</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="route-visual fade-in">
+      <div class="route-stop active">
+        <div class="route-time">08:00</div>
+        <div class="route-name">睡到自然醒</div>
+        <div class="route-desc">经历了前几天的高强度行程，今天不用赶早</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">享用早餐</div>
+      </div>
+      <div class="route-stop">
+        <div class="route-time">10:00</div>
+        <div class="route-name">自由活动 / 购买特产</div>
+        <div class="route-desc">逛逛当地市场，买恩施玉露茶、土家腊肉、炕土豆零食</div>
+      </div>
+      <div class="route-connector">
+        <div class="route-connector-text">退房 · 午餐</div>
+      </div>
+      <div class="route-stop teal active">
+        <div class="route-time">13:30</div>
+        <div class="route-name">前往恩施机场</div>
+        <div class="route-desc">打车约40分钟。留出充足时间办理登机手续</div>
+      </div>
+    </div>
+
+    <div class="transport-card fade-in">
+      <div class="transport-icon">✈️</div>
+      <div class="transport-details">
+        <div class="transport-route">
+          恩施许家坪 <span class="arrow">→</span> 北京大兴
+        </div>
+        <div class="transport-time">16:05 起飞 · 18:15 抵达 · 飞行约 2h10m</div>
+      </div>
+      <div class="transport-price">¥800~1200</div>
+    </div>
+
+    <h3 class="section-heading fade-in">🎁 恩施特产推荐</h3>
+    <div class="food-row fade-in">
+      <div class="food-item">
+        <div class="food-emoji">🍵</div>
+        <div class="food-name">恩施玉露</div>
+        <div class="food-desc">中国十大名茶<br>蒸青绿茶，清甜回甘<br>约¥200-500/斤</div>
+      </div>
+      <div class="food-item">
+        <div class="food-emoji">🥓</div>
+        <div class="food-name">土家腊肉</div>
+        <div class="food-desc">柏枝熏制，肥而不腻<br>真空包装可带走<br>约¥40-60/斤</div>
+      </div>
+      <div class="food-item">
+        <div class="food-emoji">🥔</div>
+        <div class="food-name">恩施小土豆</div>
+        <div class="food-desc">富硒土壤种植<br>外焦里嫩，街头最受欢迎<br>零食装约¥20-30</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BUDGET ==================== -->
+  <section class="day-section" id="budget">
+    <div class="day-header">
+      <div class="day-number" style="color:var(--teal);">💰</div>
+      <div class="day-title-row">
+        <h2 class="day-title">预算参考</h2>
+      </div>
+      <p class="day-tagline">丰俭由人，以下为人均估算</p>
+    </div>
+
+    <table class="budget-table fade-in">
+      <thead>
+        <tr>
+          <th>项目</th>
+          <th>经济型</th>
+          <th>舒适型</th>
+          <th>备注</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>✈️ 往返机票</td>
+          <td class="price">¥1,200</td>
+          <td class="price">¥2,000</td>
+          <td>含北京⇆宜昌+恩施⇆北京</td>
+        </tr>
+        <tr>
+          <td>🚄 高铁（宜昌→恩施）</td>
+          <td class="price">¥100</td>
+          <td class="price">¥100</td>
+          <td>二等座约¥80-120</td>
+        </tr>
+        <tr>
+          <td>🚗 当地交通</td>
+          <td class="price">¥400</td>
+          <td class="price">¥800</td>
+          <td>包车/景区直通车/打车</td>
+        </tr>
+        <tr>
+          <td>🏨 住宿（5晚）</td>
+          <td class="price">¥750</td>
+          <td class="price">¥1,500</td>
+          <td>经济型¥150 / 舒适型¥300每晚</td>
+        </tr>
+        <tr>
+          <td>🎫 门票</td>
+          <td class="price">¥625</td>
+          <td class="price">¥625</td>
+          <td>三峡人家+大峡谷套票+腾龙洞</td>
+        </tr>
+        <tr>
+          <td>🍜 餐饮</td>
+          <td class="price">¥500</td>
+          <td class="price">¥800</td>
+          <td>人均每天¥80-150</td>
+        </tr>
+        <tr>
+          <td>🎁 其他</td>
+          <td class="price">¥200</td>
+          <td class="price">¥500</td>
+          <td>特产、纪念品、应急</td>
+        </tr>
+        <tr>
+          <td><strong>合计</strong></td>
+          <td class="price"><strong>¥3,775</strong></td>
+          <td class="price"><strong>¥6,325</strong></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== PACKING ==================== -->
+  <section class="day-section" id="packing">
+    <div class="day-header">
+      <div class="day-number" style="color:var(--teal);">🎒</div>
+      <div class="day-title-row">
+        <h2 class="day-title">行前准备清单</h2>
+      </div>
+    </div>
+
+    <div class="packing-grid fade-in">
+      <div class="packing-category">
+        <h4>📋 证件</h4>
+        <div class="packing-item">身份证（必带）</div>
+        <div class="packing-item">机票 / 高铁票订单</div>
+        <div class="packing-item">学生证（门票优惠）</div>
+        <div class="packing-item">酒店预订确认</div>
+      </div>
+      <div class="packing-category">
+        <h4>👕 衣物</h4>
+        <div class="packing-item">舒适运动鞋（必带）</div>
+        <div class="packing-item">防晒衣 / 薄外套</div>
+        <div class="packing-item">腾龙洞用保暖外套</div>
+        <div class="packing-item">速干T恤 × 3</div>
+        <div class="packing-item">折叠雨伞</div>
+      </div>
+      <div class="packing-category">
+        <h4>📱 电子设备</h4>
+        <div class="packing-item">手机 + 充电宝</div>
+        <div class="packing-item">相机 + 广角镜头</div>
+        <div class="packing-item">防潮袋（洞内用）</div>
+        <div class="packing-item">耳机</div>
+      </div>
+      <div class="packing-category">
+        <h4>💊 个人用品</h4>
+        <div class="packing-item">防晒霜 + 遮阳帽</div>
+        <div class="packing-item">常用药品</div>
+        <div class="packing-item">水壶（景区内水贵）</div>
+        <div class="packing-item">干粮零食</div>
+        <div class="packing-item">湿纸巾</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-ornament">
+    <span></span><span></span><span></span>
+  </div>
+  <p class="footer-quote">
+    不赶路，去感受路。<br>
+    每一步都是风景，<br>
+    每一刻都是故事。
+  </p>
+  <div class="footer-ornament">
+    <span></span><span></span><span></span>
+  </div>
+  <p class="footer-meta">鑫之路书 · 鄂西秘境 · 宜昌恩施6日 · 2026 EDITION</p>
+</footer>
+
+<script>
+// ===== Scroll Reveal =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, {
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+});
+
+document.querySelectorAll('.day-section, .fade-in').forEach(el => {
+  observer.observe(el);
+});
+
+// ===== Smooth scroll for timeline nodes =====
+document.querySelectorAll('.tl-node').forEach(node => {
+  node.addEventListener('click', (e) => {
+    const href = node.getAttribute('href');
+    if (href) {
+      e.preventDefault();
+      document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+
+// ===== Parallax subtle effect on hero =====
+window.addEventListener('scroll', () => {
+  const scroll = window.pageYOffset;
+  const hero = document.querySelector('.hero-bg');
+  if (hero && scroll < window.innerHeight) {
+    hero.style.transform = `scale(${1.05 + scroll * 0.0001}) translateY(${scroll * 0.3}px)`;
+  }
+});
+
+// ===== Image fallback system =====
+// Test each scene-hero background image; if it fails, try fallback URLs
+const fallbacks = {
+  'river': [
+    'https://images.unsplash.com/photo-1474181628669-e4be4dae910b?w=1200&q=80&auto=format',
+    'https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?w=1200&q=80&auto=format',
+    'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200&q=80&auto=format'
+  ],
+  'road': [
+    'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=1200&q=80&auto=format',
+    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80&auto=format',
+    'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80&auto=format'
+  ],
+  'village': [
+    'https://images.unsplash.com/photo-1513415277900-a62401e19be4?w=1200&q=80&auto=format',
+    'https://images.unsplash.com/photo-1528164344705-47542687000d?w=1200&q=80&auto=format',
+    'https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=1200&q=80&auto=format'
+  ],
+  'canyon': [
+    'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=80&auto=format',
+    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80&auto=format',
+    'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1200&q=80&auto=format'
+  ],
+  'cave': [
+    'https://images.unsplash.com/photo-1510525009512-ad7fc13eefab?w=1200&q=80&auto=format',
+    'https://images.unsplash.com/photo-1504699791796-93a1354d5c46?w=1200&q=80&auto=format',
+    'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1200&q=80&auto=format'
+  ],
+  'sky': [
+    'https://images.unsplash.com/photo-1436491865332-7a61a109db05?w=1200&q=80&auto=format',
+    'https://images.unsplash.com/photo-1500835556837-99ac94a94552?w=1200&q=80&auto=format',
+    'https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1200&q=80&auto=format'
+  ]
+};
+
+function testImage(url) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(true);
+    img.onerror = () => resolve(false);
+    img.src = url;
+  });
+}
+
+async function ensureImages() {
+  for (const [theme, urls] of Object.entries(fallbacks)) {
+    const el = document.querySelector(`.scene-hero--${theme}`);
+    if (!el) continue;
+    for (const url of urls) {
+      const ok = await testImage(url);
+      if (ok) {
+        el.style.backgroundImage = `linear-gradient(0deg, rgba(0,0,0,0.3), transparent 60%), url('${url}')`;
+        break;
+      }
+    }
+  }
+  // Also test hero bg
+  const heroBg = document.querySelector('.hero-bg');
+  if (heroBg) {
+    const heroUrls = [
+      'https://images.unsplash.com/photo-1533601017-dc61895e03c0?w=1920&q=80&auto=format',
+      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80&auto=format',
+      'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1920&q=80&auto=format'
+    ];
+    for (const url of heroUrls) {
+      const ok = await testImage(url);
+      if (ok) {
+        heroBg.style.backgroundImage = `linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.55) 100%), url('${url}')`;
+        heroBg.style.backgroundSize = 'cover';
+        heroBg.style.backgroundPosition = 'center';
+        break;
+      }
+    }
+  }
+}
+
+ensureImages();
+</script>
+
+</body>
+</html>
